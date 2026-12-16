@@ -22,4 +22,4 @@ Subway times and alerts come from the MTA's public GTFS-Realtime feeds and need 
 
 - MTA Bus Time SIRI API (JSONP)
 - MTA GTFS-Realtime subway feeds (`api-endpoint.mta.info`)
-- Map tiles © OpenStreetMap contributors, © CARTO
+- Map: MapLibre GL with OpenFreeMap tiles (no key needed), © OpenMapTiles, © OpenStreetMap contributors
