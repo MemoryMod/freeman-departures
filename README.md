@@ -14,6 +14,8 @@ Drag the house pin on the map to your building; its position is saved only in yo
 
 Live bus data needs a free MTA Bus Time API key: request one at https://register.developer.obanyc.com/, then paste it under **Settings** on the page. The key is saved only in your browser's local storage, never in this repository.
 
+To set up another phone or browser without typing the key, tap **Copy setup link** under Settings and send that link. Opening it once saves the key there. The link contains the key, so share it only with people you trust.
+
 Subway times and alerts come from the MTA's public GTFS-Realtime feeds and need no key.
 
 ## Data

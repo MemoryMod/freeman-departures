@@ -75,7 +75,8 @@ a{color:inherit}
     <div><label for="walkG">Minutes to walk to the G</label><input id="walkG" type="number" min="1" max="30" value="7"></div>
     <div><label for="maxWait">Longest you'll wait at the stop (min)</label><input id="maxWait" type="number" min="0" max="20" value="5"></div>
   </div>
-  <button id="save" type="button">Save</button>
+  <button id="save" type="button">Save</button> <button id="share" type="button">Copy setup link</button>
+  <p class="note" id="shareMsg">The setup link carries your key. Send it only to people you trust: opening it saves the key in their browser.</p>
   <p class="note">Drag the house pin on the map if it isn't exactly on your building.</p>
 </details>
 <p class="note">Data: MTA Bus Time and MTA GTFS-Realtime subway feeds. Map © OpenStreetMap contributors, © CARTO.</p>
@@ -94,7 +95,22 @@ const cfg = () => ({key:store.get('key',''),dir:store.get('dir2','lic'),walkBus:
 
 for (const k of ['dir','walkBus','walkG','maxWait']) $(k).value = cfg()[k];
 $('busKey').value = cfg().key;
+// A setup link (#key=...) saves the key, then clears it from the address bar
+{
+  const m = location.hash.match(/^#key=([^&]+)/);
+  if (m) {
+    store.set('key', decodeURIComponent(m[1]).trim());
+    try { history.replaceState(null, '', location.pathname + location.search); } catch {}
+  }
+}
 if (!cfg().key) $('setup').open = true;
+$('share').addEventListener('click', async () => {
+  const k = $('busKey').value.trim() || cfg().key, msg = $('shareMsg');
+  if (!k) { msg.textContent = 'Paste your Bus Time key first.'; return; }
+  const link = location.origin + location.pathname + '#key=' + encodeURIComponent(k);
+  try { await navigator.clipboard.writeText(link); msg.textContent = 'Copied. Send it to anyone who should see the bus; opening it once sets them up.'; }
+  catch { msg.textContent = 'Copy this link: ' + link; }
+});
 $('save').addEventListener('click', () => {
   store.set('key', $('busKey').value.trim());
   for (const k of ['dir','walkBus','walkG','maxWait']) store.set(k === 'dir' ? 'dir2' : k, $(k).value);
